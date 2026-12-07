@@ -59,6 +59,11 @@ const marketList = document.getElementById("market-day-list");
 const basketDialog = document.getElementById("basket-dialog");
 const basketBody = document.getElementById("basket-body");
 const basketFooter = document.getElementById("basket-footer");
+const weightDialog = document.getElementById("weight-dialog");
+const weightForm = document.getElementById("weight-form");
+const weightAmount = document.getElementById("weight-amount");
+const weightUnit = document.getElementById("weight-unit");
+let pendingWeightItem = null;
 const toast = document.getElementById("toast");
 let toastTimer;
 let activeCategory = "tout";
@@ -175,18 +180,37 @@ function renderCart() {
     <div class="basket-actions"><a class="sms-order" id="sms-order" href="sms:+33766509521">Envoyer le panier par SMS</a><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
-function addToCart(itemId) {
+function addToCart(itemId, weightQuantity, weightUnitValue) {
   const item = menuItems.find(entry => entry.id === itemId);
   const line = cart.find(entry => entry.id === itemId);
   if (item.unit === "kg") {
-    if (line) line.quantity += 0.1;
-    else cart.push({ id: itemId, quantity: 0.1, weightUnit: "g" });
+    const quantityInKg = weightUnitValue === "g" ? weightQuantity / 1000 : weightQuantity;
+    if (line) line.quantity += quantityInKg;
+    else cart.push({ id: itemId, quantity: quantityInKg, weightUnit: weightUnitValue });
   } else if (line) line.quantity += 1;
   else cart.push({ id: itemId, quantity: 1 });
   saveCart();
   renderCart();
-  showToast(item.unit === "kg" ? `${item.name} · 100 g ajoutés au panier` : `${item.name} ajouté au panier`);
+  showToast(item.unit === "kg" ? `${item.name} · ${weightQuantity} ${weightUnitValue} ajoutés au panier` : `${item.name} ajouté au panier`);
 }
+
+function askWeight(itemId) {
+  const item = menuItems.find(entry => entry.id === itemId);
+  pendingWeightItem = itemId;
+  document.getElementById("weight-product").textContent = `${item.name} · ${formatPrice(item.unitPrice)} / kg`;
+  weightForm.reset();
+  weightDialog.showModal();
+  weightAmount.focus();
+}
+
+weightUnit.addEventListener("change", () => {
+  const amount = Number(weightAmount.value);
+  if (Number.isFinite(amount) && amount > 0) {
+    weightAmount.value = weightUnit.value === "kg" ? (amount / 1000).toFixed(3).replace(/\.000$/, "") : String(amount * 1000);
+  }
+  weightAmount.min = weightUnit.value === "kg" ? "0.001" : "1";
+  weightAmount.step = weightUnit.value === "kg" ? "any" : "1";
+});
 
 function changeQuantity(itemId, amount) {
   const line = cart.find(entry => entry.id === itemId);
@@ -250,7 +274,12 @@ document.addEventListener("click", event => {
     return;
   }
   const addButton = event.target.closest("[data-add]");
-  if (addButton) addToCart(addButton.dataset.add);
+  if (addButton) {
+    const item = menuItems.find(entry => entry.id === addButton.dataset.add);
+    if (item.unit === "kg") askWeight(item.id);
+    else addToCart(item.id);
+    return;
+  }
   const quantityButton = event.target.closest("[data-quantity]");
   if (quantityButton) changeQuantity(quantityButton.dataset.quantity, Number(quantityButton.dataset.change));
   const removeButton = event.target.closest("[data-remove]");
@@ -267,6 +296,18 @@ document.addEventListener("click", event => {
   if (event.target.closest("#copy-order")) copyCart();
   if (event.target.closest("#basket-open") || event.target.closest("#aside-basket")) basketDialog.showModal();
   if (event.target.closest("#basket-close")) basketDialog.close();
+  if (event.target.closest("#weight-close") || event.target.closest("#weight-cancel")) weightDialog.close();
+});
+
+weightForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const amount = Number(weightAmount.value);
+  if (!pendingWeightItem || !Number.isFinite(amount) || amount <= 0) return;
+  const unit = weightUnit.value;
+  const itemId = pendingWeightItem;
+  pendingWeightItem = null;
+  weightDialog.close();
+  addToCart(itemId, amount, unit);
 });
 
 document.addEventListener("change", event => {

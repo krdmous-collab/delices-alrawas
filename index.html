@@ -7,7 +7,7 @@
   <meta name="description" content="Délices Alrawas, traiteur libanais. Découvrez la carte et les marchés de la région parisienne.">
   <title>Délices Alrawas — Traiteur libanais</title>
   <link rel="stylesheet" href="style.css">
-  <script src="menu.js?v=20261207-sms" defer></script>
+  <script src="menu.js?v=20261207-weight-prompt" defer></script>
 </head>
 <body>
   <div class="topline" aria-hidden="true"></div>
@@ -88,6 +88,15 @@
     <div class="basket-head"><div><p class="hero-kicker">Votre sélection</p><h2 id="basket-title">Mon panier <span id="dialog-count">(0)</span></h2></div><button class="close-dialog" type="button" id="basket-close" aria-label="Fermer le panier">×</button></div>
     <div class="basket-body" id="basket-body"></div>
     <div class="basket-footer" id="basket-footer"></div>
+  </dialog>
+  <dialog class="weight-dialog" id="weight-dialog" aria-labelledby="weight-title">
+    <form id="weight-form">
+      <div class="weight-dialog-head"><div><p class="hero-kicker">Vendu au poids</p><h2 id="weight-title">Quelle quantité souhaitez-vous ?</h2><p id="weight-product"></p></div><button class="close-dialog" type="button" id="weight-close" aria-label="Fermer">×</button></div>
+      <label class="weight-label" for="weight-amount">Quantité</label>
+      <div class="weight-entry"><input id="weight-amount" name="amount" type="number" min="1" step="1" required inputmode="decimal" aria-describedby="weight-price"><select id="weight-unit" name="unit" aria-label="Unité"><option value="g">grammes (g)</option><option value="kg">kilos (kg)</option></select></div>
+      <p class="weight-price" id="weight-price">Prix : 26 € / kg</p>
+      <div class="weight-dialog-actions"><button class="button button-dark" type="button" id="weight-cancel">Annuler</button><button class="button button-green" type="submit">Ajouter au panier</button></div>
+    </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

@@ -107,6 +107,22 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .weight-controls{display:flex;align-items:center;gap:6px;min-width:142px}
 .weight-controls input{width:88px;height:40px;padding:0 8px;border:1px solid var(--line);background:var(--white);font:inherit;text-align:right}
 .weight-controls select{height:40px;padding:0 8px;border:1px solid var(--line);background:var(--white);font:inherit}
+.weight-dialog{width:min(460px,calc(100% - 28px));max-width:none;padding:0;border:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #0005}
+.weight-dialog::backdrop{background:#161916a8;backdrop-filter:blur(2px)}
+.weight-dialog form{padding:24px}
+.weight-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.weight-dialog-head .hero-kicker{margin-bottom:6px}
+.weight-dialog-head h2{max-width:330px;margin:0;font-size:25px;line-height:1.15;letter-spacing:-.7px}
+.weight-dialog-head p:last-child{margin:8px 0 0;color:var(--muted);font-size:14px}
+.weight-label{display:block;margin:20px 0 7px;font-size:14px;font-weight:700}
+.weight-entry{display:grid;grid-template-columns:1fr auto;gap:9px}
+.weight-entry input,.weight-entry select{height:48px;padding:0 12px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit}
+.weight-entry input{text-align:right;font-size:18px}
+.weight-price{margin:8px 0 0;color:var(--muted);font-size:13px}
+.weight-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.weight-dialog-actions .button{margin:0}
+.weight-dialog-actions .button-dark{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.weight-dialog-actions .button-dark:hover{background:#e8ebe4}
 .remove-line{grid-column:1/-1;justify-self:start;border:0;padding:4px 0;background:none;color:#71483f;font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .basket-footer{display:grid;gap:10px;padding:18px 24px 24px;border-top:1px solid var(--line)}
 .basket-total{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
