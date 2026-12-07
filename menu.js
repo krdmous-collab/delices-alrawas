@@ -68,7 +68,7 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
     return Array.isArray(saved)
-      ? saved.filter(line => menuItems.some(item => item.id === line.id) && Number.isInteger(line.quantity) && line.quantity > 0)
+      ? saved.filter(line => menuItems.some(item => item.id === line.id) && Number.isFinite(line.quantity) && line.quantity > 0)
       : [];
   } catch {
     return [];
@@ -80,7 +80,7 @@ function saveCart() {
 }
 
 function totalItems() {
-  return cart.reduce((sum, line) => sum + line.quantity, 0);
+  return cart.reduce((sum, line) => sum + (menuItems.find(item => item.id === line.id).unit === "kg" ? 1 : line.quantity), 0);
 }
 
 function formatPrice(amount) {
@@ -153,31 +153,39 @@ function renderCart() {
 
   basketBody.innerHTML = cart.map(line => {
     const item = menuItems.find(product => product.id === line.id);
+    const weightUnit = line.weightUnit || "g";
+    const weightValue = weightUnit === "g" ? Math.round(line.quantity * 1000) : line.quantity;
+    const quantityControl = item.unit === "kg"
+      ? `<div class="weight-controls"><input type="number" min="${weightUnit === "g" ? "1" : "0.001"}" step="${weightUnit === "g" ? "1" : "0.001"}" value="${weightValue}" data-weight="${item.id}" data-weight-unit="${weightUnit}" aria-label="Quantité de ${item.name}"><select data-weight-unit-select="${item.id}" aria-label="Unité pour ${item.name}"><option value="g"${weightUnit === "g" ? " selected" : ""}>g</option><option value="kg"${weightUnit === "kg" ? " selected" : ""}>kg</option></select></div>`
+      : `<div class="quantity" aria-label="Quantité de ${item.name}">
+        <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Retirer une unité de ${item.name}">−</button>
+        <output>${line.quantity} ${line.quantity > 1 ? "pièces" : "pièce"}</output>
+        <button type="button" data-quantity="${item.id}" data-change="1" aria-label="Ajouter une unité de ${item.name}">+</button>
+      </div>`;
     return `<article class="basket-line">
       <div><h3>${item.name}</h3><p>${item.detail}</p><p>${formatPrice(item.unitPrice)} / ${item.unit}</p><button class="remove-line" type="button" data-remove="${item.id}">Retirer</button></div>
-      <div class="quantity" aria-label="Quantité de ${item.name}">
-        <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Retirer une unité de ${item.name}">−</button>
-        <output>${line.quantity} ${item.unit === "kg" ? "kg" : (line.quantity > 1 ? "pièces" : "pièce")}</output>
-        <button type="button" data-quantity="${item.id}" data-change="1" aria-label="Ajouter une unité de ${item.name}">+</button>
-      </div>
+      ${quantityControl}
     </article>`;
   }).join("");
 
   const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
   basketFooter.innerHTML = `
     <div class="basket-total"><span>Total estimé</span><span>${formatPrice(total)}</span></div>
-    <p class="basket-notice">Pour les plats vendus au kilo, chaque unité du panier correspond à 1 kg.</p>
+    <p class="basket-notice">Pour les plats au poids, indiquez la quantité souhaitée en grammes ou en kilos.</p>
     <div class="basket-actions"><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
 function addToCart(itemId) {
+  const item = menuItems.find(entry => entry.id === itemId);
   const line = cart.find(entry => entry.id === itemId);
-  if (line) line.quantity += 1;
+  if (item.unit === "kg") {
+    if (line) line.quantity += 0.1;
+    else cart.push({ id: itemId, quantity: 0.1, weightUnit: "g" });
+  } else if (line) line.quantity += 1;
   else cart.push({ id: itemId, quantity: 1 });
   saveCart();
   renderCart();
-  const item = menuItems.find(entry => entry.id === itemId);
-  showToast(`${item.name} ajouté au panier`);
+  showToast(item.unit === "kg" ? `${item.name} · 100 g ajoutés au panier` : `${item.name} ajouté au panier`);
 }
 
 function changeQuantity(itemId, amount) {
@@ -192,7 +200,10 @@ function changeQuantity(itemId, amount) {
 function copyCart() {
   const lines = cart.map(line => {
     const item = menuItems.find(entry => entry.id === line.id);
-    return `${line.quantity} ${item.unit === "kg" ? "kg" : (line.quantity > 1 ? "pièces" : "pièce")} × ${item.name} — ${formatPrice(item.unitPrice)} / ${item.unit}`;
+    const quantityText = item.unit === "kg"
+      ? (line.quantity < 1 ? `${Math.round(line.quantity * 1000)} g` : `${Number(line.quantity.toFixed(3))} kg`)
+      : `${line.quantity} ${line.quantity > 1 ? "pièces" : "pièce"}`;
+    return `${quantityText} × ${item.name} — ${formatPrice(item.unitPrice)} / ${item.unit}`;
   });
   const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
   const orderText = `Ma sélection Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}`;
@@ -239,6 +250,31 @@ document.addEventListener("click", event => {
   if (event.target.closest("#copy-order")) copyCart();
   if (event.target.closest("#basket-open") || event.target.closest("#aside-basket")) basketDialog.showModal();
   if (event.target.closest("#basket-close")) basketDialog.close();
+});
+
+document.addEventListener("change", event => {
+  const unitSelect = event.target.closest("[data-weight-unit-select]");
+  if (unitSelect) {
+    const line = cart.find(entry => entry.id === unitSelect.dataset.weightUnitSelect);
+    if (line) {
+      line.weightUnit = unitSelect.value;
+      saveCart();
+      renderCart();
+    }
+    return;
+  }
+  const weightInput = event.target.closest("[data-weight]");
+  if (!weightInput) return;
+  const amount = Number(weightInput.value);
+  const line = cart.find(entry => entry.id === weightInput.dataset.weight);
+  if (!line || !Number.isFinite(amount) || amount <= 0) {
+    renderCart();
+    return;
+  }
+  line.weightUnit = weightInput.dataset.weightUnit;
+  line.quantity = line.weightUnit === "g" ? amount / 1000 : amount;
+  saveCart();
+  renderCart();
 });
 
 basketDialog.addEventListener("click", event => {
