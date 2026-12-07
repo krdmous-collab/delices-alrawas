@@ -1,37 +1,37 @@
 const menuItems = [
-  { id: "fatayers-olives", name: "Fatayers aux olives", detail: "Olives vertes, sauce tomate et huile d’olive.", category: "entrees", image: "fatayers-olives.jpg" },
-  { id: "samboussek-viande", name: "Samboussek à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "samboussek-viande.jpg" },
-  { id: "fatayers-epinards", name: "Fatayers aux épinards", detail: "Épinard, oignon et citron.", category: "entrees", image: "fatayers-epinards.jpg" },
-  { id: "falafel-maison", name: "Falafel maison", detail: "Boules croustillantes de pois chiches épicés, servies avec une sauce tahini.", category: "entrees", image: "falafel.jpg" },
-  { id: "kebbe", name: "Kebbe", detail: "Viande hachée de bœuf mélangée avec du boulgour et des épices.", category: "entrees", image: "kebbe.jpg" },
-  { id: "rouleau-viande", name: "Rouleau à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "rouleau-viande.jpg" },
-  { id: "rouleau-fromage", name: "Rouleau au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "rouleau-fromage.jpg" },
-  { id: "samboussek-fromage", name: "Samboussek au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "samboussek-fromage.jpg" },
-  { id: "moussaka", name: "Moussaka libanaise", detail: "Plat de légumes grillés, sauce tomate, cuit au four.", category: "plats", image: "moussaka.jpg", price: "Prix au kilo · à confirmer" },
-  { id: "shawarma-poulet", name: "Shawarma poulet", detail: "Poulet mariné et rôti.", category: "plats", image: "shawarma-poulet.jpg", price: "Prix au kilo · à confirmer" },
-  { id: "tarama", name: "Tarama rose", detail: "Huile de colza, œufs de cabillaud.", category: "plats", image: "tarama.jpg" },
-  { id: "labne-menthe", name: "Labné à la menthe", detail: "Fromage blanc, menthe et huile d’olive.", category: "plats", image: "labne-menthe.jpg" },
-  { id: "taboule", name: "Taboulé libanais", detail: "Salade fraîche à base de persil, tomate, menthe et boulgour, assaisonnée de citron.", category: "plats", image: "taboule.jpg", price: "24 · au kilo (devise à confirmer)" },
-  { id: "baba-ganoush", name: "Baba Ganoush (salade du moine)", detail: "Purée d’aubergine grillée mélangée à du tahini, ail et citron, servie avec du pain pita.", category: "plats", image: "baba-ganoush.jpg", price: "Prix au kilo · à confirmer" },
-  { id: "mujaddara", name: "Mujaddara", detail: "Lentilles, riz, oignons frits et huile d’olive.", category: "plats", image: "mujaddara.jpg" },
-  { id: "feuilles-vigne", name: "Feuilles de vigne", detail: "Riz, jus de citron et huile d’olive.", category: "plats", image: "feuilles-vigne.jpg" },
-  { id: "fatouche", name: "Fatouche", detail: "Salade orientale avec du pain grillé, concombre, tomates, menthe, citron et huile d’olive.", category: "plats", image: "fatouche.jpg" },
-  { id: "mouhammara", name: "Mouhammara", detail: "Poivrons rouges, noix, biscuits grillés, oignons, mélasse de grenade, huile de sésame et huile d’olive.", category: "plats", image: "mouhammara.jpg" },
-  { id: "loubie", name: "Loubié", detail: "Haricots blancs, sauce tomate et huile d’olive.", category: "plats", image: "loubie.jpg" },
-  { id: "aubergines-farcies", name: "Aubergines farcies à la viande", detail: "Aubergine, viande hachée de bœuf, oignons, sauce tomate et pin.", category: "plats", image: "aubergines-farcies.jpg" },
-  { id: "moutabbal-betteraves", name: "Moutabbal de betteraves", detail: "Betterave cuite et râpée, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-betteraves.jpg" },
-  { id: "moutabbal-aubergine", name: "Moutabbal d’aubergine", detail: "Caviar d’aubergine, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-aubergine.jpg" },
-  { id: "hoummos", name: "Hoummos", detail: "Purée de pois chiche, huile de sésame et huile d’olive.", category: "plats", image: "hoummos.jpg" },
-  { id: "creme-ail", name: "Crème d’ail", detail: "Fromage blanc, ail, blanc d’œufs, huile de tournesol, jus de citron.", category: "plats", image: "creme-ail.jpg" },
-  { id: "boulgour", name: "Boulgour", detail: "Blé concassé, sauce tomate, poivron, pois chiche, oignons, huile d’olive.", category: "plats", image: "boulgour.jpg" },
-  { id: "galette-falafel", name: "Falafel", detail: "Hoummos, falafel et taboulé.", category: "galettes", image: "galettes-libanaises.jpg" },
-  { id: "galette-fromage", name: "Fromage", detail: "Mozzarella, feta et nigelle.", category: "galettes", image: "galettes-libanaises.jpg" },
-  { id: "manaiche-zaatar", name: "Manaïche au zaatar", detail: "Thym, sésame et huile d’olive.", category: "galettes", image: "galettes-libanaises.jpg" },
-  { id: "galette-viande", name: "Viande", detail: "Crème d’ail, viande hachée de bœuf et tomate.", category: "galettes", image: "galettes-libanaises.jpg" },
-  { id: "galette-poulet", name: "Poulet", detail: "Crème d’ail, poulet chawarma et tomate.", category: "galettes", image: "galettes-libanaises.jpg" },
-  { id: "baklawa", name: "Baklawa", detail: "Farine de blé, fleur d’oranger, miel et pistache.", category: "desserts", image: "baklawa.jpg" },
-  { id: "knafeh", name: "Knafeh", detail: "Dessert à base de pâte filo, fromage et sirop sucré, servi chaud.", category: "desserts", image: "knafeh.jpg" },
-  { id: "mahalabia", name: "Mahalabia", detail: "Crème dessert à base de lait et fleur d’oranger, garnie de pistaches.", category: "desserts", image: "mahalabia.jpg" }
+  { id: "fatayers-olives", name: "Fatayers aux olives", detail: "Olives vertes, sauce tomate et huile d’olive.", category: "entrees", image: "fatayers-olives.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "samboussek-viande", name: "Samboussek à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "samboussek-viande.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "fatayers-epinards", name: "Fatayers aux épinards", detail: "Épinard, oignon et citron.", category: "entrees", image: "fatayers-epinards.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "falafel-maison", name: "Falafel maison", detail: "Boules croustillantes de pois chiches épicés, servies avec une sauce tahini.", category: "entrees", image: "falafel.jpg", unitPrice: 1.8, unit: "pièce" },
+  { id: "kebbe", name: "Kebbe", detail: "Viande hachée de bœuf mélangée avec du boulgour et des épices.", category: "entrees", image: "kebbe.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "rouleau-viande", name: "Rouleau à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "rouleau-viande.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "rouleau-fromage", name: "Rouleau au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "rouleau-fromage.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "samboussek-fromage", name: "Samboussek au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "samboussek-fromage.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "moussaka", name: "Moussaka libanaise", detail: "Plat de légumes grillés, sauce tomate, cuit au four.", category: "plats", image: "moussaka.jpg", unitPrice: 26, unit: "kg" },
+  { id: "shawarma-poulet", name: "Shawarma poulet", detail: "Poulet mariné et rôti.", category: "plats", image: "shawarma-poulet.jpg", unitPrice: 26, unit: "kg" },
+  { id: "tarama", name: "Tarama rose", detail: "Huile de colza, œufs de cabillaud.", category: "plats", image: "tarama.jpg", unitPrice: 26, unit: "kg" },
+  { id: "labne-menthe", name: "Labné à la menthe", detail: "Fromage blanc, menthe et huile d’olive.", category: "plats", image: "labne-menthe.jpg", unitPrice: 26, unit: "kg" },
+  { id: "taboule", name: "Taboulé libanais", detail: "Salade fraîche à base de persil, tomate, menthe et boulgour, assaisonnée de citron.", category: "plats", image: "taboule.jpg", unitPrice: 26, unit: "kg" },
+  { id: "baba-ganoush", name: "Baba Ganoush (salade du moine)", detail: "Purée d’aubergine grillée mélangée à du tahini, ail et citron, servie avec du pain pita.", category: "plats", image: "baba-ganoush.jpg", unitPrice: 26, unit: "kg" },
+  { id: "mujaddara", name: "Mujaddara", detail: "Lentilles, riz, oignons frits et huile d’olive.", category: "plats", image: "mujaddara.jpg", unitPrice: 26, unit: "kg" },
+  { id: "feuilles-vigne", name: "Feuilles de vigne", detail: "Riz, jus de citron et huile d’olive.", category: "plats", image: "feuilles-vigne.jpg", unitPrice: 26, unit: "kg" },
+  { id: "fatouche", name: "Fatouche", detail: "Salade orientale avec du pain grillé, concombre, tomates, menthe, citron et huile d’olive.", category: "plats", image: "fatouche.jpg", unitPrice: 26, unit: "kg" },
+  { id: "mouhammara", name: "Mouhammara", detail: "Poivrons rouges, noix, biscuits grillés, oignons, mélasse de grenade, huile de sésame et huile d’olive.", category: "plats", image: "mouhammara.jpg", unitPrice: 26, unit: "kg" },
+  { id: "loubie", name: "Loubié", detail: "Haricots blancs, sauce tomate et huile d’olive.", category: "plats", image: "loubie.jpg", unitPrice: 26, unit: "kg" },
+  { id: "aubergines-farcies", name: "Aubergines farcies à la viande", detail: "Aubergine, viande hachée de bœuf, oignons, sauce tomate et pin.", category: "plats", image: "aubergines-farcies.jpg", unitPrice: 26, unit: "kg" },
+  { id: "moutabbal-betteraves", name: "Moutabbal de betteraves", detail: "Betterave cuite et râpée, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-betteraves.jpg", unitPrice: 26, unit: "kg" },
+  { id: "moutabbal-aubergine", name: "Moutabbal d’aubergine", detail: "Caviar d’aubergine, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-aubergine.jpg", unitPrice: 26, unit: "kg" },
+  { id: "hoummos", name: "Hoummos", detail: "Purée de pois chiche, huile de sésame et huile d’olive.", category: "plats", image: "hoummos.jpg", unitPrice: 26, unit: "kg" },
+  { id: "creme-ail", name: "Crème d’ail", detail: "Fromage blanc, ail, blanc d’œufs, huile de tournesol, jus de citron.", category: "plats", image: "creme-ail.jpg", unitPrice: 26, unit: "kg" },
+  { id: "boulgour", name: "Boulgour", detail: "Blé concassé, sauce tomate, poivron, pois chiche, oignons, huile d’olive.", category: "plats", image: "boulgour.jpg", unitPrice: 26, unit: "kg" },
+  { id: "galette-falafel", name: "Falafel", detail: "Hoummos, falafel et taboulé.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-fromage", name: "Fromage", detail: "Mozzarella, feta et nigelle.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "manaiche-zaatar", name: "Manaïche au zaatar", detail: "Thym, sésame et huile d’olive.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-viande", name: "Viande", detail: "Crème d’ail, viande hachée de bœuf et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-poulet", name: "Poulet", detail: "Crème d’ail, poulet chawarma et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "baklawa", name: "Baklawa", detail: "Farine de blé, fleur d’oranger, miel et pistache.", category: "desserts", image: "baklawa.jpg", unitPrice: 3.5, unit: "pièce" },
+  { id: "knafeh", name: "Knafeh", detail: "Dessert à base de pâte filo, fromage et sirop sucré, servi chaud.", category: "desserts", image: "knafeh.jpg", unitPrice: 3.5, unit: "pièce" },
+  { id: "mahalabia", name: "Mahalabia", detail: "Crème dessert à base de lait et fleur d’oranger, garnie de pistaches.", category: "desserts", image: "mahalabia.jpg", unitPrice: 3.5, unit: "pièce" }
 ];
 
 const menuCategories = [
@@ -83,6 +83,10 @@ function totalItems() {
   return cart.reduce((sum, line) => sum + line.quantity, 0);
 }
 
+function formatPrice(amount) {
+  return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(amount);
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
@@ -117,7 +121,7 @@ function renderMenu() {
       <div class="menu-item-copy">
         <h2>${item.name}</h2><p>${item.detail}</p>
         <div class="menu-item-bottom">
-          <span class="price-pending">${item.price || "Prix à confirmer"}</span>
+          <span class="price-pending">${formatPrice(item.unitPrice)} / ${item.unit}</span>
           <button type="button" class="add-button" data-add="${item.id}" aria-label="Ajouter ${item.name} au panier">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Ajouter
           </button>
@@ -143,25 +147,26 @@ function renderCart() {
 
   if (!cart.length) {
     basketBody.innerHTML = `<div class="basket-empty"><p>Votre panier est vide.</p><button class="button button-dark" type="button" data-page-link="menu">Voir le menu</button></div>`;
-    basketFooter.innerHTML = `<p class="basket-notice">Les prix ne sont pas indiqués sur le site d’origine.</p>`;
+    basketFooter.innerHTML = `<p class="basket-notice">Composez votre sélection, le montant se met à jour automatiquement.</p>`;
     return;
   }
 
   basketBody.innerHTML = cart.map(line => {
     const item = menuItems.find(product => product.id === line.id);
     return `<article class="basket-line">
-      <div><h3>${item.name}</h3><p>${item.detail}</p><button class="remove-line" type="button" data-remove="${item.id}">Retirer</button></div>
+      <div><h3>${item.name}</h3><p>${item.detail}</p><p>${formatPrice(item.unitPrice)} / ${item.unit}</p><button class="remove-line" type="button" data-remove="${item.id}">Retirer</button></div>
       <div class="quantity" aria-label="Quantité de ${item.name}">
-        <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Retirer une portion de ${item.name}">−</button>
-        <output>${line.quantity}</output>
-        <button type="button" data-quantity="${item.id}" data-change="1" aria-label="Ajouter une portion de ${item.name}">+</button>
+        <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Retirer une unité de ${item.name}">−</button>
+        <output>${line.quantity} ${item.unit === "kg" ? "kg" : (line.quantity > 1 ? "pièces" : "pièce")}</output>
+        <button type="button" data-quantity="${item.id}" data-change="1" aria-label="Ajouter une unité de ${item.name}">+</button>
       </div>
     </article>`;
   }).join("");
 
+  const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
   basketFooter.innerHTML = `
-    <div class="basket-total"><span>Total</span><span>À confirmer</span></div>
-    <p class="basket-notice">Les prix ne sont pas indiqués sur le site d’origine. Copiez votre sélection ou appelez Délices Alrawas pour la confirmer.</p>
+    <div class="basket-total"><span>Total estimé</span><span>${formatPrice(total)}</span></div>
+    <p class="basket-notice">Pour les plats vendus au kilo, chaque unité du panier correspond à 1 kg.</p>
     <div class="basket-actions"><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
@@ -187,9 +192,10 @@ function changeQuantity(itemId, amount) {
 function copyCart() {
   const lines = cart.map(line => {
     const item = menuItems.find(entry => entry.id === line.id);
-    return `${line.quantity} × ${item.name} — ${item.detail}`;
+    return `${line.quantity} ${item.unit === "kg" ? "kg" : (line.quantity > 1 ? "pièces" : "pièce")} × ${item.name} — ${formatPrice(item.unitPrice)} / ${item.unit}`;
   });
-  const orderText = `Ma sélection Délices Alrawas\n${lines.join("\n")}`;
+  const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
+  const orderText = `Ma sélection Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}`;
   navigator.clipboard.writeText(orderText)
     .then(() => showToast("Sélection copiée"))
     .catch(() => showToast("La copie n’est pas disponible dans ce navigateur."));
