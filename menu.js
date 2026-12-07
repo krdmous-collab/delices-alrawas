@@ -172,7 +172,7 @@ function renderCart() {
   basketFooter.innerHTML = `
     <div class="basket-total"><span>Total estimé</span><span>${formatPrice(total)}</span></div>
     <p class="basket-notice">Pour les plats au poids, indiquez la quantité souhaitée en grammes ou en kilos.</p>
-    <div class="basket-actions"><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
+    <div class="basket-actions"><a class="sms-order" id="sms-order" href="sms:+33766509521">Envoyer le panier par SMS</a><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
 function addToCart(itemId) {
@@ -197,7 +197,7 @@ function changeQuantity(itemId, amount) {
   renderCart();
 }
 
-function copyCart() {
+function buildOrderText() {
   const lines = cart.map(line => {
     const item = menuItems.find(entry => entry.id === line.id);
     const quantityText = item.unit === "kg"
@@ -206,10 +206,22 @@ function copyCart() {
     return `${quantityText} × ${item.name} — ${formatPrice(item.unitPrice)} / ${item.unit}`;
   });
   const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
-  const orderText = `Ma sélection Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}`;
-  navigator.clipboard.writeText(orderText)
+  return `Commande Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}`;
+}
+
+function copyCart() {
+  navigator.clipboard.writeText(buildOrderText())
     .then(() => showToast("Sélection copiée"))
     .catch(() => showToast("La copie n’est pas disponible dans ce navigateur."));
+}
+
+function prepareSmsOrder() {
+  navigator.clipboard.writeText(buildOrderText())
+    .then(() => {
+      showToast("Commande copiée. Collez-la dans Messages puis envoyez le SMS.");
+      window.location.href = "sms:+33766509521";
+    })
+    .catch(() => showToast("Copiez la commande puis envoyez-la au 07 66 50 95 21 par SMS."));
 }
 
 pageTabs.forEach(tab => {
@@ -246,6 +258,11 @@ document.addEventListener("click", event => {
     cart = cart.filter(line => line.id !== removeButton.dataset.remove);
     saveCart();
     renderCart();
+  }
+  if (event.target.closest("#sms-order")) {
+    event.preventDefault();
+    prepareSmsOrder();
+    return;
   }
   if (event.target.closest("#copy-order")) copyCart();
   if (event.target.closest("#basket-open") || event.target.closest("#aside-basket")) basketDialog.showModal();

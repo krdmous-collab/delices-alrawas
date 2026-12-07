@@ -113,6 +113,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .basket-notice{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
 .basket-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .basket-actions button,.basket-actions a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 10px;border:0;font-size:13px;font-weight:700;text-align:center}
+.sms-order{grid-column:1/-1;background:var(--green-dark);color:var(--white)}
+.sms-order:hover{background:var(--green)}
 .copy-order{background:var(--green)}
 .call-order{background:var(--ink);color:var(--white)}
 .copy-order:hover{background:#a5d58e}
