@@ -1,0 +1,247 @@
+const menuItems = [
+  { id: "fatayers-olives", name: "Fatayers aux olives", detail: "Olives vertes, sauce tomate et huile d’olive.", category: "entrees", image: "fatayers-olives.jpg" },
+  { id: "samboussek-viande", name: "Samboussek à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "samboussek-viande.jpg" },
+  { id: "fatayers-epinards", name: "Fatayers aux épinards", detail: "Épinard, oignon et citron.", category: "entrees", image: "fatayers-epinards.jpg" },
+  { id: "falafel-maison", name: "Falafel maison", detail: "Boules croustillantes de pois chiches épicés, servies avec une sauce tahini.", category: "entrees", image: "falafel.jpg" },
+  { id: "kebbe", name: "Kebbe", detail: "Viande hachée de bœuf mélangée avec du boulgour et des épices.", category: "entrees", image: "kebbe.jpg" },
+  { id: "rouleau-viande", name: "Rouleau à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "rouleau-viande.jpg" },
+  { id: "rouleau-fromage", name: "Rouleau au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "rouleau-fromage.jpg" },
+  { id: "samboussek-fromage", name: "Samboussek au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "samboussek-fromage.jpg" },
+  { id: "moussaka", name: "Moussaka libanaise", detail: "Plat de légumes grillés, sauce tomate, cuit au four.", category: "plats", image: "moussaka.jpg", price: "Prix au kilo · à confirmer" },
+  { id: "shawarma-poulet", name: "Shawarma poulet", detail: "Poulet mariné et rôti.", category: "plats", image: "shawarma-poulet.jpg", price: "Prix au kilo · à confirmer" },
+  { id: "tarama", name: "Tarama rose", detail: "Huile de colza, œufs de cabillaud.", category: "plats", image: "tarama.jpg" },
+  { id: "labne-menthe", name: "Labné à la menthe", detail: "Fromage blanc, menthe et huile d’olive.", category: "plats", image: "labne-menthe.jpg" },
+  { id: "taboule", name: "Taboulé libanais", detail: "Salade fraîche à base de persil, tomate, menthe et boulgour, assaisonnée de citron.", category: "plats", image: "taboule.jpg", price: "24 · au kilo (devise à confirmer)" },
+  { id: "baba-ganoush", name: "Baba Ganoush (salade du moine)", detail: "Purée d’aubergine grillée mélangée à du tahini, ail et citron, servie avec du pain pita.", category: "plats", image: "baba-ganoush.jpg", price: "Prix au kilo · à confirmer" },
+  { id: "mujaddara", name: "Mujaddara", detail: "Lentilles, riz, oignons frits et huile d’olive.", category: "plats", image: "mujaddara.jpg" },
+  { id: "feuilles-vigne", name: "Feuilles de vigne", detail: "Riz, jus de citron et huile d’olive.", category: "plats", image: "feuilles-vigne.jpg" },
+  { id: "fatouche", name: "Fatouche", detail: "Salade orientale avec du pain grillé, concombre, tomates, menthe, citron et huile d’olive.", category: "plats", image: "fatouche.jpg" },
+  { id: "mouhammara", name: "Mouhammara", detail: "Poivrons rouges, noix, biscuits grillés, oignons, mélasse de grenade, huile de sésame et huile d’olive.", category: "plats", image: "mouhammara.jpg" },
+  { id: "loubie", name: "Loubié", detail: "Haricots blancs, sauce tomate et huile d’olive.", category: "plats", image: "loubie.jpg" },
+  { id: "aubergines-farcies", name: "Aubergines farcies à la viande", detail: "Aubergine, viande hachée de bœuf, oignons, sauce tomate et pin.", category: "plats", image: "aubergines-farcies.jpg" },
+  { id: "moutabbal-betteraves", name: "Moutabbal de betteraves", detail: "Betterave cuite et râpée, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-betteraves.jpg" },
+  { id: "moutabbal-aubergine", name: "Moutabbal d’aubergine", detail: "Caviar d’aubergine, huile de sésame et huile d’olive.", category: "plats", image: "moutabbal-aubergine.jpg" },
+  { id: "hoummos", name: "Hoummos", detail: "Purée de pois chiche, huile de sésame et huile d’olive.", category: "plats", image: "hoummos.jpg" },
+  { id: "creme-ail", name: "Crème d’ail", detail: "Fromage blanc, ail, blanc d’œufs, huile de tournesol, jus de citron.", category: "plats", image: "creme-ail.jpg" },
+  { id: "boulgour", name: "Boulgour", detail: "Blé concassé, sauce tomate, poivron, pois chiche, oignons, huile d’olive.", category: "plats", image: "boulgour.jpg" },
+  { id: "galette-falafel", name: "Falafel", detail: "Hoummos, falafel et taboulé.", category: "galettes", image: "galettes-libanaises.jpg" },
+  { id: "galette-fromage", name: "Fromage", detail: "Mozzarella, feta et nigelle.", category: "galettes", image: "galettes-libanaises.jpg" },
+  { id: "manaiche-zaatar", name: "Manaïche au zaatar", detail: "Thym, sésame et huile d’olive.", category: "galettes", image: "galettes-libanaises.jpg" },
+  { id: "galette-viande", name: "Viande", detail: "Crème d’ail, viande hachée de bœuf et tomate.", category: "galettes", image: "galettes-libanaises.jpg" },
+  { id: "galette-poulet", name: "Poulet", detail: "Crème d’ail, poulet chawarma et tomate.", category: "galettes", image: "galettes-libanaises.jpg" },
+  { id: "baklawa", name: "Baklawa", detail: "Farine de blé, fleur d’oranger, miel et pistache.", category: "desserts", image: "baklawa.jpg" },
+  { id: "knafeh", name: "Knafeh", detail: "Dessert à base de pâte filo, fromage et sirop sucré, servi chaud.", category: "desserts", image: "knafeh.jpg" },
+  { id: "mahalabia", name: "Mahalabia", detail: "Crème dessert à base de lait et fleur d’oranger, garnie de pistaches.", category: "desserts", image: "mahalabia.jpg" }
+];
+
+const menuCategories = [
+  { id: "tout", label: "Tout" },
+  { id: "entrees", label: "Entrées" },
+  { id: "plats", label: "Plats" },
+  { id: "galettes", label: "Galettes" },
+  { id: "desserts", label: "Desserts" }
+];
+
+const marketSpots = [
+  { place: "Les Ulis", days: "Vendredi et dimanche matin" },
+  { place: "Issy-les-Moulineaux", days: "Mardi, jeudi, samedi et dimanche matin" },
+  { place: "Montrouge", days: "Samedi matin" },
+  { place: "Vélizy-Villacoublay", days: "Vendredi soir" },
+  { place: "Joinville-le-Pont", days: "Mercredi et samedi matin" }
+];
+
+const cartKey = "delices-alrawas-panier-v1";
+const pageTabs = [...document.querySelectorAll("[data-page]")];
+const pages = [...document.querySelectorAll("[data-view]")];
+const menuList = document.getElementById("menu-list");
+const menuFilters = document.getElementById("menu-filters");
+const marketList = document.getElementById("market-day-list");
+const basketDialog = document.getElementById("basket-dialog");
+const basketBody = document.getElementById("basket-body");
+const basketFooter = document.getElementById("basket-footer");
+const toast = document.getElementById("toast");
+let toastTimer;
+let activeCategory = "tout";
+let cart = readCart();
+
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(line => menuItems.some(item => item.id === line.id) && Number.isInteger(line.quantity) && line.quantity > 0)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart() {
+  try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch { /* Panier encore utilisable pour cette visite. */ }
+}
+
+function totalItems() {
+  return cart.reduce((sum, line) => sum + line.quantity, 0);
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+}
+
+function switchPage(pageName, updateHash = true) {
+  const pageExists = pages.some(page => page.dataset.view === pageName);
+  const selected = pageExists ? pageName : "accueil";
+  pages.forEach(page => {
+    const active = page.dataset.view === selected;
+    page.hidden = !active;
+    page.classList.toggle("is-active", active);
+  });
+  pageTabs.forEach(tab => {
+    const active = tab.dataset.page === selected;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  if (updateHash && location.hash !== `#${selected}`) history.pushState({ page: selected }, "", `#${selected}`);
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+function renderMenu() {
+  menuFilters.innerHTML = menuCategories.map(category => `
+    <button type="button" class="menu-filter${category.id === activeCategory ? " is-current" : ""}" data-category="${category.id}" aria-pressed="${category.id === activeCategory}">${category.label}</button>`).join("");
+  const visibleItems = activeCategory === "tout" ? menuItems : menuItems.filter(item => item.category === activeCategory);
+  menuList.innerHTML = visibleItems.map(item => `
+    <article class="menu-item">
+      <img class="menu-item-photo" src="assets/${item.image}" alt="${item.name}" loading="lazy">
+      <div class="menu-item-copy">
+        <h2>${item.name}</h2><p>${item.detail}</p>
+        <div class="menu-item-bottom">
+          <span class="price-pending">${item.price || "Prix à confirmer"}</span>
+          <button type="button" class="add-button" data-add="${item.id}" aria-label="Ajouter ${item.name} au panier">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Ajouter
+          </button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function renderMarkets() {
+  marketList.innerHTML = marketSpots.map(spot => `
+    <article class="market-entry">
+      <div class="market-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div class="market-entry-copy"><h2>${spot.place}</h2><p>${spot.days}</p><a href="https://maps.google.com/?q=${encodeURIComponent(spot.place)}" target="_blank" rel="noopener noreferrer">Voir la ville sur la carte</a></div>
+    </article>`).join("");
+}
+
+function renderCart() {
+  const count = totalItems();
+  document.getElementById("basket-count").textContent = String(count);
+  document.getElementById("basket-count").setAttribute("aria-label", `${count} ${count === 1 ? "article" : "articles"}`);
+  document.getElementById("dialog-count").textContent = `(${count})`;
+  document.getElementById("aside-count").textContent = `(${count})`;
+
+  if (!cart.length) {
+    basketBody.innerHTML = `<div class="basket-empty"><p>Votre panier est vide.</p><button class="button button-dark" type="button" data-page-link="menu">Voir le menu</button></div>`;
+    basketFooter.innerHTML = `<p class="basket-notice">Les prix ne sont pas indiqués sur le site d’origine.</p>`;
+    return;
+  }
+
+  basketBody.innerHTML = cart.map(line => {
+    const item = menuItems.find(product => product.id === line.id);
+    return `<article class="basket-line">
+      <div><h3>${item.name}</h3><p>${item.detail}</p><button class="remove-line" type="button" data-remove="${item.id}">Retirer</button></div>
+      <div class="quantity" aria-label="Quantité de ${item.name}">
+        <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Retirer une portion de ${item.name}">−</button>
+        <output>${line.quantity}</output>
+        <button type="button" data-quantity="${item.id}" data-change="1" aria-label="Ajouter une portion de ${item.name}">+</button>
+      </div>
+    </article>`;
+  }).join("");
+
+  basketFooter.innerHTML = `
+    <div class="basket-total"><span>Total</span><span>À confirmer</span></div>
+    <p class="basket-notice">Les prix ne sont pas indiqués sur le site d’origine. Copiez votre sélection ou appelez Délices Alrawas pour la confirmer.</p>
+    <div class="basket-actions"><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
+}
+
+function addToCart(itemId) {
+  const line = cart.find(entry => entry.id === itemId);
+  if (line) line.quantity += 1;
+  else cart.push({ id: itemId, quantity: 1 });
+  saveCart();
+  renderCart();
+  const item = menuItems.find(entry => entry.id === itemId);
+  showToast(`${item.name} ajouté au panier`);
+}
+
+function changeQuantity(itemId, amount) {
+  const line = cart.find(entry => entry.id === itemId);
+  if (!line) return;
+  line.quantity += amount;
+  if (line.quantity <= 0) cart = cart.filter(entry => entry.id !== itemId);
+  saveCart();
+  renderCart();
+}
+
+function copyCart() {
+  const lines = cart.map(line => {
+    const item = menuItems.find(entry => entry.id === line.id);
+    return `${line.quantity} × ${item.name} — ${item.detail}`;
+  });
+  const orderText = `Ma sélection Délices Alrawas\n${lines.join("\n")}`;
+  navigator.clipboard.writeText(orderText)
+    .then(() => showToast("Sélection copiée"))
+    .catch(() => showToast("La copie n’est pas disponible dans ce navigateur."));
+}
+
+pageTabs.forEach(tab => {
+  tab.addEventListener("click", () => switchPage(tab.dataset.page));
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = pageTabs.indexOf(tab);
+    const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? pageTabs.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : pageTabs.length - 1)) % pageTabs.length;
+    pageTabs[nextIndex].focus();
+    switchPage(pageTabs[nextIndex].dataset.page);
+  });
+});
+
+document.addEventListener("click", event => {
+  const categoryButton = event.target.closest("[data-category]");
+  if (categoryButton) {
+    activeCategory = categoryButton.dataset.category;
+    renderMenu();
+    return;
+  }
+  const pageLink = event.target.closest("[data-page-link]");
+  if (pageLink) {
+    event.preventDefault();
+    switchPage(pageLink.dataset.pageLink);
+    return;
+  }
+  const addButton = event.target.closest("[data-add]");
+  if (addButton) addToCart(addButton.dataset.add);
+  const quantityButton = event.target.closest("[data-quantity]");
+  if (quantityButton) changeQuantity(quantityButton.dataset.quantity, Number(quantityButton.dataset.change));
+  const removeButton = event.target.closest("[data-remove]");
+  if (removeButton) {
+    cart = cart.filter(line => line.id !== removeButton.dataset.remove);
+    saveCart();
+    renderCart();
+  }
+  if (event.target.closest("#copy-order")) copyCart();
+  if (event.target.closest("#basket-open") || event.target.closest("#aside-basket")) basketDialog.showModal();
+  if (event.target.closest("#basket-close")) basketDialog.close();
+});
+
+basketDialog.addEventListener("click", event => {
+  if (event.target === basketDialog) basketDialog.close();
+});
+window.addEventListener("popstate", () => switchPage(location.hash.slice(1) || "accueil", false));
+window.addEventListener("hashchange", () => switchPage(location.hash.slice(1) || "accueil", false));
+
+renderMenu();
+renderMarkets();
+renderCart();
+switchPage(location.hash.slice(1) || "accueil", false);

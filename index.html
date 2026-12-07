@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#91c477">
+  <meta name="description" content="Délices Alrawas, traiteur libanais. Découvrez la carte et les marchés de la région parisienne.">
+  <title>Délices Alrawas — Traiteur libanais</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" data-page-link="accueil" aria-label="Délices Alrawas, accueil">
+      <span class="brand-name">Délices Alrawas</span>
+      <span class="brand-subtitle">Traiteur libanais</span>
+    </a>
+    <nav class="main-nav" role="tablist" aria-label="Navigation principale">
+      <button type="button" class="nav-tab" role="tab" id="tab-accueil" aria-controls="page-accueil" aria-selected="true" data-page="accueil">Accueil</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-menu" aria-controls="page-menu" aria-selected="false" data-page="menu" tabindex="-1">Menu</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-marches" aria-controls="page-marches" aria-selected="false" data-page="marches" tabindex="-1">Marchés</button>
+    </nav>
+    <button class="basket-open" type="button" aria-haspopup="dialog" aria-controls="basket-dialog" id="basket-open">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <span>Panier</span><span class="basket-count" id="basket-count" aria-label="0 article">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page is-active" id="page-accueil" role="tabpanel" aria-labelledby="tab-accueil" tabindex="0" data-view="accueil">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">Cuisine libanaise · Depuis 2019</p>
+          <h1>Traiteur<br>libanais<br><span>Délices Alrawas</span></h1>
+          <p class="welcome">Bienvenue chez Délices Alrawas <span lang="ar" dir="rtl">مرحباً بكم</span></p>
+          <p class="hero-text">Faites découvrir les saveurs de la cuisine libanaise. Depuis 2019, je partage ma passion sur les marchés de la région parisienne.</p>
+          <button class="button button-green" type="button" data-page-link="menu">Voir le menu</button>
+        </div>
+        <figure class="hero-photo"><img src="assets/assortiment-libanais.jpg" alt="Assortiment de plats libanais" fetchpriority="high"></figure>
+      </div>
+      <div class="home-intro wrap">
+        <div><h2>Une cuisine maison</h2><p>Préparée avec passion et inspirée des traditions libanaises.</p></div>
+        <button class="text-action" type="button" data-page-link="marches">Trouver un marché <span aria-hidden="true">↗</span></button>
+      </div>
+      <section class="photo-band wrap" aria-label="Quelques photos de la cuisine">
+        <figure class="photo-large"><img src="assets/entrees-libanaises.jpg" alt="Entrées libanaises" loading="lazy"><figcaption>Les entrées</figcaption></figure>
+        <figure><img src="assets/galettes-libanaises.jpg" alt="Galettes libanaises" loading="lazy"><figcaption>Les galettes</figcaption></figure>
+        <figure><img src="assets/kebbe.jpg" alt="Kebbé" loading="lazy"><figcaption>Kebbé</figcaption></figure>
+      </section>
+      <div class="home-menu-cta"><button type="button" class="button button-dark" data-page-link="menu">Parcourir le menu</button></div>
+    </section>
+
+    <section class="page" id="page-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" data-view="menu" hidden>
+      <div class="page-heading menu-heading">
+        <div><p class="hero-kicker">Délices Alrawas</p><h1>Le menu</h1><p>Entrées, plats libanais, galettes et desserts.</p></div>
+        <img src="assets/galettes-libanaises.jpg" alt="Galettes libanaises" loading="lazy">
+      </div>
+      <div class="menu-layout wrap">
+        <div class="menu-main">
+          <div class="menu-filters" id="menu-filters" role="group" aria-label="Filtrer le menu"></div>
+          <div class="menu-list" id="menu-list" aria-label="Plats disponibles"></div>
+        </div>
+        <aside class="menu-aside">
+          <img src="assets/entrees-libanaises.jpg" alt="Entrées libanaises" loading="lazy">
+          <p>Les prix sont à confirmer.</p>
+          <button class="button button-dark" type="button" id="aside-basket">Voir mon panier <span id="aside-count">(0)</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-marches" role="tabpanel" aria-labelledby="tab-marches" tabindex="0" data-view="marches" hidden>
+      <div class="page-heading market-heading">
+        <div><p class="hero-kicker">Région parisienne</p><h1>Les marchés</h1><p>Depuis 2019, je partage ma passion sur les marchés de la région parisienne.</p></div>
+        <img src="assets/kebbe.jpg" alt="Kebbé libanais" loading="lazy">
+      </div>
+      <div class="markets-content wrap">
+        <div class="market-day-list" id="market-day-list" aria-label="Jours de marché"></div>
+        <p class="market-note">Les cartes s’ouvrent sur la ville indiquée.</p>
+        <a class="market-contact" href="tel:+33766509521">Appeler le 07 66 50 95 21</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><a href="#accueil" data-page-link="accueil">Délices Alrawas</a><span>Traiteur libanais · Région parisienne</span><a href="https://www.instagram.com/70.y.70" target="_blank" rel="noopener noreferrer">Instagram</a></div></footer>
+
+  <dialog class="basket-dialog" id="basket-dialog" aria-labelledby="basket-title">
+    <div class="basket-head"><div><p class="hero-kicker">Votre sélection</p><h2 id="basket-title">Mon panier <span id="dialog-count">(0)</span></h2></div><button class="close-dialog" type="button" id="basket-close" aria-label="Fermer le panier">×</button></div>
+    <div class="basket-body" id="basket-body"></div>
+    <div class="basket-footer" id="basket-footer"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
