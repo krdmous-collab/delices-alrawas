@@ -177,7 +177,7 @@ function renderCart() {
   basketFooter.innerHTML = `
     <div class="basket-total"><span>Total estimé</span><span>${formatPrice(total)}</span></div>
     <p class="basket-notice">Pour les plats au poids, indiquez la quantité souhaitée en grammes ou en kilos.</p>
-    <div class="basket-actions"><a class="sms-order" id="sms-order" href="sms:+33766509521">Envoyer le panier par SMS</a><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
+    <div class="basket-actions"><a class="sms-order" id="sms-order" href="${smsOrderLink()}">Envoyer le panier par SMS</a><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
 function addToCart(itemId, weightQuantity, weightUnitValue) {
@@ -199,17 +199,35 @@ function askWeight(itemId) {
   pendingWeightItem = itemId;
   document.getElementById("weight-product").textContent = `${item.name} · ${formatPrice(item.unitPrice)} / kg`;
   weightForm.reset();
+  weightAmount.min = "1";
+  weightAmount.step = "1";
+  updateWeightPrice();
   weightDialog.showModal();
   weightAmount.focus();
 }
 
+function updateWeightPrice() {
+  const item = menuItems.find(entry => entry.id === pendingWeightItem);
+  const priceLine = document.getElementById("weight-price");
+  if (!item) return;
+  const amount = Number(weightAmount.value);
+  const kilos = weightUnit.value === "g" ? amount / 1000 : amount;
+  priceLine.textContent = Number.isFinite(kilos) && kilos > 0
+    ? `Prix estimé : ${formatPrice(item.unitPrice * kilos)} (${formatPrice(item.unitPrice)} / kg)`
+    : `Prix : ${formatPrice(item.unitPrice)} / kg`;
+}
+
+weightAmount.addEventListener("input", updateWeightPrice);
+
 weightUnit.addEventListener("change", () => {
   const amount = Number(weightAmount.value);
   if (Number.isFinite(amount) && amount > 0) {
-    weightAmount.value = weightUnit.value === "kg" ? (amount / 1000).toFixed(3).replace(/\.000$/, "") : String(amount * 1000);
+    // Arrondi pour éviter les valeurs du type 300.00000000000006
+    weightAmount.value = weightUnit.value === "kg" ? String(Number((amount / 1000).toFixed(3))) : String(Math.round(amount * 1000));
   }
   weightAmount.min = weightUnit.value === "kg" ? "0.001" : "1";
   weightAmount.step = weightUnit.value === "kg" ? "any" : "1";
+  updateWeightPrice();
 });
 
 function changeQuantity(itemId, amount) {
@@ -239,13 +257,18 @@ function copyCart() {
     .catch(() => showToast("La copie n’est pas disponible dans ce navigateur."));
 }
 
+function smsOrderLink() {
+  // "?&body=" est compris à la fois par iOS et par Android.
+  return `sms:+33766509521?&body=${encodeURIComponent(buildOrderText())}`;
+}
+
 function prepareSmsOrder() {
+  const openSms = () => { window.location.href = smsOrderLink(); };
+  if (!navigator.clipboard) return openSms();
   navigator.clipboard.writeText(buildOrderText())
-    .then(() => {
-      showToast("Commande copiée. Collez-la dans Messages puis envoyez le SMS.");
-      window.location.href = "sms:+33766509521";
-    })
-    .catch(() => showToast("Copiez la commande puis envoyez-la au 07 66 50 95 21 par SMS."));
+    .then(() => showToast("Commande préparée dans Messages (aussi copiée, au cas où)."))
+    .catch(() => {})
+    .finally(openSms);
 }
 
 pageTabs.forEach(tab => {
