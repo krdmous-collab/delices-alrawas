@@ -14,7 +14,7 @@ const menuItems = [
   { id: "taboule", name: "Taboulé libanais", detail: "Salade fraîche à base de persil, tomate, menthe et boulgour, assaisonnée de citron.", category: "plats", image: "taboule.jpg", unitPrice: 26, unit: "kg" },
   { id: "baba-ganoush", name: "Baba Ganoush (salade du moine)", detail: "Purée d’aubergine grillée mélangée à du tahini, ail et citron, servie avec du pain pita.", category: "plats", image: "baba-ganoush.jpg", unitPrice: 26, unit: "kg" },
   { id: "mujaddara", name: "Mujaddara", detail: "Lentilles, riz, oignons frits et huile d’olive.", category: "plats", image: "mujaddara.jpg", unitPrice: 26, unit: "kg" },
-  { id: "feuilles-vigne", name: "Feuilles de vigne", detail: "Riz, jus de citron et huile d’olive.", category: "plats", image: "feuilles-vigne.jpg", unitPrice: 26, unit: "kg" },
+  { id: "feuilles-vigne", name: "Feuilles de vigne", detail: "Riz, jus de citron et huile d’olive.", category: "plats", image: "feuilles-vigne.jpg", unitPrice: 0.8, unit: "pièce" },
   { id: "fatouche", name: "Fatouche", detail: "Salade orientale avec du pain grillé, concombre, tomates, menthe, citron et huile d’olive.", category: "plats", image: "fatouche.jpg", unitPrice: 26, unit: "kg" },
   { id: "mouhammara", name: "Mouhammara", detail: "Poivrons rouges, noix, biscuits grillés, oignons, mélasse de grenade, huile de sésame et huile d’olive.", category: "plats", image: "mouhammara.jpg", unitPrice: 26, unit: "kg" },
   { id: "loubie", name: "Loubié", detail: "Haricots blancs, sauce tomate et huile d’olive.", category: "plats", image: "loubie.jpg", unitPrice: 26, unit: "kg" },
@@ -73,7 +73,11 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
     return Array.isArray(saved)
-      ? saved.filter(line => menuItems.some(item => item.id === line.id) && Number.isFinite(line.quantity) && line.quantity > 0)
+      ? saved.filter(line => {
+        const item = menuItems.find(entry => entry.id === line.id);
+        // un plat passé du poids à la pièce ne garde pas une quantité décimale
+        return item && Number.isFinite(line.quantity) && line.quantity > 0 && (item.unit === "kg" || Number.isInteger(line.quantity));
+      })
       : [];
   } catch {
     return [];
