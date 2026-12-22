@@ -3,7 +3,7 @@ const menuItems = [
   { id: "samboussek-viande", name: "Samboussek à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "samboussek-viande.jpg", unitPrice: 2, unit: "pièce" },
   { id: "fatayers-epinards", name: "Fatayers aux épinards", detail: "Épinard, oignon et citron.", category: "entrees", image: "fatayers-epinards.jpg", unitPrice: 2, unit: "pièce" },
   { id: "falafel-maison", name: "Falafel maison", detail: "Boules croustillantes de pois chiches épicés, servies avec une sauce tahini.", category: "entrees", image: "falafel.jpg", unitPrice: 1.8, unit: "pièce" },
-  { id: "kebbe", name: "Kebbe", detail: "Viande hachée de bœuf mélangée avec du boulgour et des épices.", category: "entrees", image: "kebbe.jpg", unitPrice: 2, unit: "pièce" },
+  { id: "kebbe", name: "Kebbé", detail: "Viande hachée de bœuf mélangée avec du boulgour et des épices.", category: "entrees", image: "kebbe.jpg", unitPrice: 2, unit: "pièce" },
   { id: "rouleau-viande", name: "Rouleau à la viande", detail: "Viande hachée de bœuf.", category: "entrees", image: "rouleau-viande.jpg", unitPrice: 2, unit: "pièce" },
   { id: "rouleau-fromage", name: "Rouleau au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "rouleau-fromage.jpg", unitPrice: 2, unit: "pièce" },
   { id: "samboussek-fromage", name: "Samboussek au fromage", detail: "Mozzarella, feta et nigelle.", category: "entrees", image: "samboussek-fromage.jpg", unitPrice: 2, unit: "pièce" },
@@ -24,11 +24,11 @@ const menuItems = [
   { id: "hoummos", name: "Hoummos", detail: "Purée de pois chiche, huile de sésame et huile d’olive.", category: "plats", image: "hoummos.jpg", unitPrice: 26, unit: "kg" },
   { id: "creme-ail", name: "Crème d’ail", detail: "Fromage blanc, ail, blanc d’œufs, huile de tournesol, jus de citron.", category: "plats", image: "creme-ail.jpg", unitPrice: 26, unit: "kg" },
   { id: "boulgour", name: "Boulgour", detail: "Blé concassé, sauce tomate, poivron, pois chiche, oignons, huile d’olive.", category: "plats", image: "boulgour.jpg", unitPrice: 26, unit: "kg" },
-  { id: "galette-falafel", name: "Falafel", detail: "Hoummos, falafel et taboulé.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
-  { id: "galette-fromage", name: "Fromage", detail: "Mozzarella, feta et nigelle.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-falafel", name: "Galette falafel", detail: "Hoummos, falafel et taboulé.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-fromage", name: "Galette fromage", detail: "Mozzarella, feta et nigelle.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
   { id: "manaiche-zaatar", name: "Manaïche au zaatar", detail: "Thym, sésame et huile d’olive.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
-  { id: "galette-viande", name: "Viande", detail: "Crème d’ail, viande hachée de bœuf et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
-  { id: "galette-poulet", name: "Poulet", detail: "Crème d’ail, poulet chawarma et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-viande", name: "Galette viande", detail: "Crème d’ail, viande hachée de bœuf et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
+  { id: "galette-poulet", name: "Galette poulet", detail: "Crème d’ail, poulet chawarma et tomate.", category: "galettes", image: "galettes-libanaises.jpg", unitPrice: 6, unit: "pièce" },
   { id: "baklawa", name: "Baklawa", detail: "Farine de blé, fleur d’oranger, miel et pistache.", category: "desserts", image: "baklawa.jpg", unitPrice: 3.5, unit: "pièce" },
   { id: "knafeh", name: "Knafeh", detail: "Dessert à base de pâte filo, fromage et sirop sucré, servi chaud.", category: "desserts", image: "knafeh.jpg", unitPrice: 3.5, unit: "pièce" },
   { id: "mahalabia", name: "Mahalabia", detail: "Crème dessert à base de lait et fleur d’oranger, garnie de pistaches.", category: "desserts", image: "mahalabia.jpg", unitPrice: 3.5, unit: "pièce" }
@@ -42,13 +42,34 @@ const menuCategories = [
   { id: "desserts", label: "Desserts" }
 ];
 
+// on : jours habituels, 0 = dimanche … 6 = samedi
 const marketSpots = [
-  { place: "Les Ulis", days: "Vendredi et dimanche matin" },
-  { place: "Issy-les-Moulineaux", days: "Mardi, jeudi, samedi et dimanche matin" },
-  { place: "Montrouge", days: "Samedi matin" },
-  { place: "Vélizy-Villacoublay", days: "Vendredi soir" },
-  { place: "Joinville-le-Pont", days: "Mercredi et samedi matin" }
+  { place: "Les Ulis", days: "Vendredi et dimanche matin", on: [5, 0], period: "matin" },
+  { place: "Issy-les-Moulineaux", days: "Mardi, jeudi, samedi et dimanche matin", on: [2, 4, 6, 0], period: "matin" },
+  { place: "Montrouge", days: "Samedi matin", on: [6], period: "matin" },
+  { place: "Vélizy-Villacoublay", days: "Vendredi soir", on: [5], period: "soir" },
+  { place: "Joinville-le-Pont", days: "Mercredi et samedi matin", on: [3, 6], period: "matin" }
 ];
+
+// Marchés des 7 prochains jours, à l'heure de Paris.
+// shortcut: un marché est considéré fini à 13 h (matin) ou 21 h (soir), à remplacer par les vrais horaires s'ils sont publiés.
+function upcomingMarkets(now = new Date()) {
+  const [today, hour] = now.toLocaleString("sv-SE", { timeZone: "Europe/Paris" }).split(/[ :]/);
+  const list = [];
+  for (let offset = 0; offset < 8; offset += 1) {
+    const date = new Date(`${today}T12:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + offset);
+    const day = date.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    const holiday = ["01-01", "05-01", "12-25"].includes(date.toISOString().slice(5, 10));
+    for (const period of ["matin", "soir"]) {
+      if (offset === 0 && Number(hour) >= (period === "matin" ? 13 : 21)) continue;
+      const places = marketSpots.filter(spot => spot.period === period && spot.on.includes(date.getUTCDay())).map(spot => spot.place);
+      const when = offset === 0 ? (period === "matin" ? "Ce matin" : "Ce soir") : offset === 1 ? `Demain ${period}` : `${day[0].toUpperCase()}${day.slice(1)}, ${period}`;
+      if (places.length) list.push({ when, day: `${day.split(" ").slice(0, 2).join(" ")} ${period}`, places, holiday });
+    }
+  }
+  return list;
+}
 
 const cartKey = "delices-alrawas-panier-v1";
 const pageTabs = [...document.querySelectorAll("[data-page]")];
@@ -68,6 +89,7 @@ const toast = document.getElementById("toast");
 let toastTimer;
 let activeCategory = "tout";
 let cart = readCart();
+let pickup = "";
 
 function readCart() {
   try {
@@ -124,13 +146,14 @@ function renderMenu() {
   menuFilters.innerHTML = menuCategories.map(category => `
     <button type="button" class="menu-filter${category.id === activeCategory ? " is-current" : ""}" data-category="${category.id}" aria-pressed="${category.id === activeCategory}">${category.label}</button>`).join("");
   const visibleItems = activeCategory === "tout" ? menuItems : menuItems.filter(item => item.category === activeCategory);
-  menuList.innerHTML = visibleItems.map(item => `
+  menuList.innerHTML = visibleItems.map((item, index) => `${activeCategory === "tout" && item.category !== visibleItems[index - 1]?.category ? `
+    <h2 class="menu-group">${menuCategories.find(category => category.id === item.category).label}</h2>` : ""}
     <article class="menu-item">
       <img class="menu-item-photo" src="assets/${item.image}" alt="${item.name}" loading="lazy">
       <div class="menu-item-copy">
-        <h2>${item.name}</h2><p>${item.detail}</p>
+        <h3>${item.name}</h3><p>${item.detail}</p>
         <div class="menu-item-bottom">
-          <span class="price-pending">${formatPrice(item.unitPrice)} / ${item.unit}</span>
+          <span class="price"><b>${formatPrice(item.unitPrice)}</b> / ${item.unit}</span>
           <button type="button" class="add-button" data-add="${item.id}" aria-label="Ajouter ${item.name} au panier">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Ajouter
           </button>
@@ -145,6 +168,11 @@ function renderMarkets() {
       <div class="market-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
       <div class="market-entry-copy"><h2>${spot.place}</h2><p>${spot.days}</p><a href="https://maps.google.com/?q=${encodeURIComponent(spot.place)}" target="_blank" rel="noopener noreferrer">Voir la ville sur la carte</a></div>
     </article>`).join("");
+
+  const [next] = upcomingMarkets();
+  document.getElementById("next-when").textContent = next.when;
+  document.getElementById("next-places").textContent = next.places.join(" · ");
+  document.getElementById("next-holiday").hidden = !next.holiday;
 }
 
 function renderCart() {
@@ -152,7 +180,6 @@ function renderCart() {
   document.getElementById("basket-count").textContent = String(count);
   document.getElementById("basket-count").setAttribute("aria-label", `${count} ${count === 1 ? "article" : "articles"}`);
   document.getElementById("dialog-count").textContent = `(${count})`;
-  document.getElementById("aside-count").textContent = `(${count})`;
 
   if (!cart.length) {
     basketBody.innerHTML = `<div class="basket-empty"><p>Votre panier est vide.</p><button class="button button-dark" type="button" data-page-link="menu">Voir le menu</button></div>`;
@@ -180,7 +207,8 @@ function renderCart() {
   const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
   basketFooter.innerHTML = `
     <div class="basket-total"><span>Total estimé</span><span>${formatPrice(total)}</span></div>
-    <p class="basket-notice">Pour les plats au poids, indiquez la quantité souhaitée en grammes ou en kilos.</p>
+    <label class="pickup" for="pickup">Où récupérez-vous la commande ?<select id="pickup"><option value="">Je choisis plus tard</option>${upcomingMarkets().flatMap(market => market.places.map(place => `${place}, ${market.day}`)).map(choice => `<option${choice === pickup ? " selected" : ""}>${choice}</option>`).join("")}</select></label>
+    <p class="basket-notice">Votre commande est confirmée quand nous répondons à votre SMS.</p>
     <div class="basket-actions"><a class="sms-order" id="sms-order" href="${smsOrderLink()}">Envoyer le panier par SMS</a><button type="button" class="copy-order" id="copy-order">Copier ma sélection</button><a class="call-order" href="tel:+33766509521">Appeler</a></div>`;
 }
 
@@ -252,7 +280,7 @@ function buildOrderText() {
     return `${quantityText} × ${item.name} — ${formatPrice(item.unitPrice)} / ${item.unit}`;
   });
   const total = cart.reduce((sum, line) => sum + menuItems.find(item => item.id === line.id).unitPrice * line.quantity, 0);
-  return `Commande Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}`;
+  return `Commande Délices Alrawas\n${lines.join("\n")}\nTotal estimé : ${formatPrice(total)}${pickup ? `\nRetrait : ${pickup}` : ""}`;
 }
 
 function copyCart() {
@@ -290,8 +318,12 @@ pageTabs.forEach(tab => {
 document.addEventListener("click", event => {
   const categoryButton = event.target.closest("[data-category]");
   if (categoryButton) {
-    activeCategory = categoryButton.dataset.category;
+    const { category } = categoryButton.dataset, scroll = menuFilters.scrollLeft;
+    activeCategory = category;
     renderMenu();
+    menuFilters.scrollLeft = scroll;
+    menuFilters.querySelector(`[data-category="${category}"]`).focus({ preventScroll: true });
+    if (menuList.getBoundingClientRect().top < menuFilters.getBoundingClientRect().bottom) menuList.scrollIntoView({ behavior: "instant" });
     return;
   }
   const pageLink = event.target.closest("[data-page-link]");
@@ -321,7 +353,7 @@ document.addEventListener("click", event => {
     return;
   }
   if (event.target.closest("#copy-order")) copyCart();
-  if (event.target.closest("#basket-open") || event.target.closest("#aside-basket")) basketDialog.showModal();
+  if (event.target.closest("#basket-open")) basketDialog.showModal();
   if (event.target.closest("#basket-close")) basketDialog.close();
   if (event.target.closest("#weight-close") || event.target.closest("#weight-cancel")) weightDialog.close();
 });
@@ -338,6 +370,11 @@ weightForm.addEventListener("submit", event => {
 });
 
 document.addEventListener("change", event => {
+  if (event.target.id === "pickup") {
+    pickup = event.target.value;
+    document.getElementById("sms-order").href = smsOrderLink();
+    return;
+  }
   const unitSelect = event.target.closest("[data-weight-unit-select]");
   if (unitSelect) {
     const line = cart.find(entry => entry.id === unitSelect.dataset.weightUnitSelect);

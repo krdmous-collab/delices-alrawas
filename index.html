@@ -32,8 +32,8 @@
     "sameAs": ["https://www.instagram.com/70.y.70"]
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261210-apple">
-  <script src="menu.js?v=20261211-vigne-piece" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261222">
+  <script src="menu.js?v=20261222" defer></script>
 </head>
 <body>
   <div class="topline" aria-hidden="true"></div>
@@ -57,11 +57,16 @@
     <section class="page is-active" id="page-accueil" role="tabpanel" aria-labelledby="tab-accueil" tabindex="0" data-view="accueil">
       <div class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker">Cuisine libanaise · Depuis 2019</p>
-          <h1>Traiteur<br>libanais<br><span>Délices Alrawas</span></h1>
-          <p class="welcome">Bienvenue chez Délices Alrawas <span lang="ar" dir="rtl">مرحباً بكم</span></p>
-          <p class="hero-text">Faites découvrir les saveurs de la cuisine libanaise. Depuis 2019, je partage ma passion sur les marchés de la région parisienne.</p>
+          <p class="welcome" lang="ar" dir="rtl">مرحباً بكم</p>
+          <h1>Traiteur libanais <span>Délices Alrawas</span></h1>
+          <p class="hero-text">Découvrez les saveurs de la cuisine libanaise. Depuis 2019, je partage ma passion sur les marchés de la région parisienne.</p>
           <button class="button button-green" type="button" data-page-link="menu">Voir le menu</button>
+          <button class="next-market" type="button" data-page-link="marches">
+            <span>Prochain marché</span>
+            <b id="next-when"></b>
+            <span id="next-places"></span>
+            <span id="next-holiday" hidden>Jour férié : appelez avant de venir.</span>
+          </button>
         </div>
         <figure class="hero-photo"><img src="assets/assortiment-libanais.jpg" alt="Assortiment de plats libanais" fetchpriority="high"></figure>
       </div>
@@ -79,30 +84,23 @@
 
     <section class="page" id="page-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" data-view="menu" hidden>
       <div class="page-heading menu-heading">
-        <div><p class="hero-kicker">Délices Alrawas</p><h1>Le menu</h1><p>Entrées, plats libanais, galettes et desserts.</p></div>
-        <img src="assets/galettes-libanaises.jpg" alt="Galettes libanaises" loading="lazy">
+        <div><h1>Le menu</h1><p>Composez votre commande, puis envoyez-la par SMS.</p></div>
       </div>
       <div class="menu-layout wrap">
         <div class="menu-main">
           <div class="menu-filters" id="menu-filters" role="group" aria-label="Filtrer le menu"></div>
           <div class="menu-list" id="menu-list" aria-label="Plats disponibles"></div>
         </div>
-        <aside class="menu-aside">
-          <img src="assets/entrees-libanaises.jpg" alt="Entrées libanaises" loading="lazy">
-          <p>Tous les prix sont affichés en euros.</p>
-          <button class="button button-dark" type="button" id="aside-basket">Voir mon panier <span id="aside-count">(0)</span></button>
-        </aside>
       </div>
     </section>
 
     <section class="page" id="page-marches" role="tabpanel" aria-labelledby="tab-marches" tabindex="0" data-view="marches" hidden>
       <div class="page-heading market-heading">
-        <div><p class="hero-kicker">Région parisienne</p><h1>Les marchés</h1><p>Depuis 2019, je partage ma passion sur les marchés de la région parisienne.</p></div>
-        <img src="assets/kebbe.jpg" alt="Kebbé libanais" loading="lazy">
+        <div><h1>Les marchés</h1><p>Retrouvez-nous chaque semaine en région parisienne.</p></div>
       </div>
       <div class="markets-content wrap">
         <div class="market-day-list" id="market-day-list" aria-label="Jours de marché"></div>
-        <p class="market-note">Les cartes s’ouvrent sur la ville indiquée.</p>
+        <p class="market-note">Jours habituels. Les jours fériés, appelez avant de venir.</p>
         <a class="market-contact" href="tel:+33766509521">Appeler le 07 66 50 95 21</a>
       </div>
     </section>
